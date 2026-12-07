@@ -3,13 +3,10 @@ services:
     name: firstnote
     runtime: docker
     dockerfilePath: ./Dockerfile
-    # Persistent disk requires a paid plan (starter); without a disk, SQLite resets on redeploy.
-    plan: starter
+    # Free tier uses ephemeral SQLite at /data/firstnote.db (resets on spin-down/redeploy).
+    # For persistent SQLite across restarts, switch to `plan: starter` and add a 1 GB `/data` disk.
+    plan: free
     healthCheckPath: /api/health
-    disk:
-      name: firstnote-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: FIRSTNOTE_DATABASE_URL
         value: sqlite:////data/firstnote.db
@@ -19,5 +16,3 @@ services:
         value: "true"
       - key: FIRSTNOTE_TEST_INBOX_ADDRESS
         value: firstnote-test@localhost
-      - key: FIRSTNOTE_CORS_ORIGINS
-        value: https://firstnote.onrender.com

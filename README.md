@@ -93,7 +93,7 @@ docker compose up --build
 
 A multi-stage production [Dockerfile](Dockerfile) builds `frontend/dist` and serves both the static SPA (with deep-link fallback for `/discover`, `/profile`, `/track`) and FastAPI API from a single container on `PORT` (`8000`).
 
-- **Blueprint:** [render.yaml](render.yaml) configures a Render Docker web service with a persistent disk mounted at `/data` (`FIRSTNOTE_DATABASE_URL=sqlite:////data/firstnote.db`), `FIRSTNOTE_DELIVERY_MODE=receipt_only`, and `FIRSTNOTE_COOKIE_SECURE=true`.
+- **Blueprint:** [render.yaml](render.yaml) configures a Free Render Docker web service (`FIRSTNOTE_DATABASE_URL=sqlite:////data/firstnote.db`, `FIRSTNOTE_DELIVERY_MODE=receipt_only`, `FIRSTNOTE_COOKIE_SECURE=true`, health check `/api/health`). Upgrade to `plan: starter` with a `/data` disk for persistent SQLite across restarts.
 - **Visitor Isolation:** Each browser visitor receives an `HttpOnly`, `SameSite=Lax` session cookie (`firstnote_sid`) scoping profiles, drafts, and outreach receipts per session. Visitors can click **Reset Session** at any time to clear their own session data.
 - **Public Safety:** Mailpit is never exposed in `receipt_only` mode; test sends record an accurate read-only receipt (`Isolated Preview Receipt (no external SMTP sent)`). Persistent SQLite storage across redeploys requires mounting a persistent `/data` disk (without a persistent volume, SQLite resets on container restart).
 
