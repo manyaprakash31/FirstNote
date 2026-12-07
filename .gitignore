@@ -1,0 +1,34 @@
+# Dependencies & builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local databases, logs, uploads & runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+uploads/
+tmp/
+playwright-report/
+test-results/
+.playwright/
+data/
+.tools/

@@ -1,0 +1,36 @@
+services:
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - firstnote_data:/data
+    environment:
+      FIRSTNOTE_DATABASE_URL: sqlite:////data/firstnote.db
+      FIRSTNOTE_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      FIRSTNOTE_COOKIE_SECURE: "false"
+      FIRSTNOTE_DELIVERY_MODE: smtp
+      FIRSTNOTE_SMTP_HOST: mailpit
+      FIRSTNOTE_SMTP_PORT: 1025
+      FIRSTNOTE_TEST_INBOX_ADDRESS: firstnote-test@localhost
+      FIRSTNOTE_MAILPIT_URL: http://localhost:8025
+    depends_on:
+      - mailpit
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+    depends_on:
+      - backend
+
+volumes:
+  firstnote_data:
